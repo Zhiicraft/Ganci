@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Katalog Zhiicraft | Ganci Handmade</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #f5f1e8 0%, #e8dcc4 50%, #d4c4a8 100%);
+      min-height: 100vh;
+    }
+
+    /* Navbar */
+    nav {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      padding: 20px 50px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+      z-index: 1000;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: #8b5c1b;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #5a4a3a;
+      font-weight: 600;
+      transition: color 0.3s;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #8b5c1b;
+      transition: width 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #8b5c1b;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #8b5c1b 0%, #6d4915 100%);
+      color: white;
+      padding: 60px 30px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: radial-gradient(circle at 30% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    header h1 {
+      font-size: 48px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      margin-bottom: 10px;
+      position: relative;
+      z-index: 1;
+    }
+
+    header p {
+      font-size: 18px;
+      color: #f5e6d3;
+      letter-spacing: 1px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Search & Filter Section */
+    .controls {
+      max-width: 1400px;
+      margin: 30px auto;
+      padding: 0 30px;
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 300px;
+      max-width: 500px;
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 15px 20px;
+      border: 2px solid rgba(139, 92, 27, 0.2);
+      border-radius: 30px;
+      font-size: 15px;
+      background: white;
+      transition: all 0.3s;
+    }
+
+    .search-box input:focus {
+      outline: none;
+      border-color: #8b5c1b;
+      box-shadow: 0 5px 20px rgba(139, 92, 27, 0.2);
+    }
+
+    .filter-buttons {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 12px 25px;
+      border: 2px solid #8b5c1b;
+      background: white;
+      color: #8b5c1b;
+      border-radius: 25px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-size: 14px;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: #8b5c1b;
+      color: white;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(139, 92, 27, 0.3);
+    }
+
+    /* Catalog Grid */
+    .catalog {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 30px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 30px;
+    }
+
+    /* Product Card */
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 20px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, #8b5c1b, #A67C52);
+      transform: scaleX(0);
+      transition: transform 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 40px rgba(139, 92, 27, 0.2);
+      background: #fffbf5;
+    }
+
+    .card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .card img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      border-radius: 16px;
+      margin-bottom: 15px;
+      transition: transform 0.3s;
+    }
+
+    .card:hover img {
+      transform: scale(1.05);
+    }
+
+    .card h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: #2a2a2a;
+      margin: 15px 0 10px;
+      line-height: 1.4;
+      min-height: 44px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .price {
+      font-size: 20px;
+      font-weight: 700;
+      color: #e67e22;
+      margin: 10px 0;
+      display: block;
+    }
+
+    .detail {
+      font-size: 13px;
+      color: #666;
+      line-height: 1.8;
+      margin: 15px 0;
+      padding: 12px;
+      background: #f8f6f3;
+      border-radius: 12px;
+      border-left: 3px solid #A67C52;
+    }
+
+    .detail strong {
+      color: #3a2a1a;
+    }
+
+    /* Buy Button */
+    .buy {
+      display: block;
+      width: 100%;
+      margin-top: 15px;
+      padding: 14px;
+      text-align: center;
+      background: linear-gradient(135deg, #ff6600 0%, #e65c00 100%);
+      color: white;
+      text-decoration: none;
+      border-radius: 25px;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: 0.5px;
+      transition: all 0.3s;
+      box-shadow: 0 4px 15px rgba(255, 102, 0, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .buy::before {
+      content: '🛒';
+      position: absolute;
+      left: 20px;
+      transition: transform 0.3s;
+    }
+
+    .buy:hover {
+      background: linear-gradient(135deg, #e65c00 0%, #cc5200 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(255, 102, 0, 0.4);
+    }
+
+    .buy:hover::before {
+      transform: scale(1.2);
+    }
+
+    /* Stock Badge */
+    .stock-badge {
+      position: absolute;
+      top: 30px;
+      right: 30px;
+      background: rgba(139, 92, 27, 0.9);
+      color: white;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      backdrop-filter: blur(10px);
+    }
+
+    /* Navigation Footer */
+    .next {
+      text-align: center;
+      padding: 50px 30px;
+      margin-top: 30px;
+    }
+
+    .next a {
+      display: inline-block;
+      padding: 16px 40px;
+      background: linear-gradient(135deg, #8b5c1b 0%, #6d4915 100%);
+      color: white;
+      text-decoration: none;
+      border-radius: 30px;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: 1px;
+      transition: all 0.3s;
+      box-shadow: 0 5px 20px rgba(139, 92, 27, 0.3);
+    }
+
+    .next a:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(139, 92, 27, 0.4);
+    }
+
+    /* Footer */
+    footer {
+      background: #2a2a2a;
+      color: white;
+      padding: 40px 30px;
+      text-align: center;
+      margin-top: 50px;
+    }
+
+    footer p {
+      color: #aaa;
+      font-size: 14px;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      nav {
+        padding: 15px 20px;
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .logo {
+        font-size: 20px;
+      }
+
+      .nav-links {
+        gap: 15px;
+        font-size: 14px;
+      }
+
+      header h1 {
+        font-size: 36px;
+      }
+
+      header p {
+        font-size: 16px;
+      }
+
+      .controls {
+        flex-direction: column;
+      }
+
+      .search-box {
+        min-width: 100%;
+      }
+
+      .catalog {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 20px;
+        padding: 20px;
+      }
+
+      .card img {
+        height: 200px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .catalog {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Loading Animation */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .card {
+      animation: fadeIn 0.6s ease forwards;
+    }
+
+    .card:nth-child(1) { animation-delay: 0.1s; }
+    .card:nth-child(2) { animation-delay: 0.15s; }
+    .card:nth-child(3) { animation-delay: 0.2s; }
+    .card:nth-child(4) { animation-delay: 0.25s; }
+    .card:nth-child(5) { animation-delay: 0.3s; }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <a href="index.html" class="logo">ZHIICRAFT</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="katalog.html" style="color: #8b5c1b;">Katalog</a></li>
+      <li><a href="kontak.html">Kontak</a></li>
+     
+    </ul>
+  </nav>
+
+  <!-- Header -->
+  <header>
+    <h1>Katalog Zhiicraft</h1>
+    <p>40+ Produk Ganci Handmade Berkualitas</p>
+  </header>
+
+  <!-- Search & Filter -->
+  <div class="controls">
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="🔍 Cari produk..." onkeyup="searchProducts()">
+    </div>
+    <div class="filter-buttons">
+      <button class="filter-btn active" onclick="filterProducts('all', this)">Semua</button>
+      <button class="filter-btn" onclick="filterProducts('40pcs', this)">40 pcs</button>
+      <button class="filter-btn" onclick="filterProducts('50pcs', this)">50 pcs</button>
+      <button class="filter-btn" onclick="filterProducts('single', this)">Satuan</button>
+    </div>
+  </div>
+
+  <!-- Catalog Grid -->
+  <section class="catalog" id="catalogGrid">
+
+    <div class="card" data-category="single">
+      
+      <img src="https://down-id.img.susercontent.com/file/id-11134207-8224w-mfvyqmd8gkjx3e.webp" alt="Ganci Kawat Bulu Nanas">
+      <h3>Ganci Kawat Bulu Nanas</h3>
+      <div class="price">Rp 9.000</div>
+      <div class="detail">
+        <strong>Bahan:</strong> Kawat Bulu<br>
+        <strong>Pengiriman:</strong> 1–2 hari
+      </div>
+      <a class="buy" href="https://id.shp.ee/PcjNj6j" target="_blank" rel="noopener">
+        Beli di Shopee
+      </a>
+    </div>
+
+    <div class="card" data-category="single">
+      <
+      <img src="https://down-id.img.susercontent.com/file/id-11134207-8224q-mgoksisppmocc7.webp" alt="Ganci Kawat Bulu Dino Gemoy">
+      <h3>Ganci Kawat Bulu Dino Gemoy</h3>
+      <div class="price">Rp 9.999</div>
+      <div class="detail">
+        <strong>Bahan:</strong> Kawat Bulu<br>
+        <strong>Pengiriman:</strong> 2–3 hari
+      </div>
+      <a class="buy" href="https://id.shp.ee/4JF5bNZ" target="_blank" rel="noopener">
+        Beli di Shopee
+      </a>
+    </div>
+
+    <div class="card" data-category="single">
+      
+      <img src="https://down-id.img.susercontent.com/file/id-11134207-8224t-mirdjrl0qvwh0e.webp" alt="Gantungan kunci kawat bulu lolipop">
+      <h3>Gantungan kunci/keychain kawat bulu lolipop lucu gift souvenir ulang tahun</h3>
+      <div class="price">Rp 7.999 - 12.999</div>
+      <div class="detail">
+        <strong>Bahan:</strong> Kawat Bulu<br>
+        <strong>Pengiriman:</strong> 2–3 hari
+      </div>
+      <a class="buy" href="https://id.shp.ee/UctJq8d" target="_blank" rel="noopener">
+        Beli di Shopee
+      </a>
+    </div>
+
+    <div class="card" data-category="single">
+      
+      <img src="https://down-id.img.susercontent.com/file/id-11134207-8224q-mirdjris92bqad.webp" alt="Gantungan kunci kawat bulu karakter Nailong">
+      <h3>Gantungan kunci kawat bulu karakter Nailong</h3>
+      <div class="price">Rp 7.999 - 12.999</div>
+      <div class="detail">
+        <strong>Bahan:</strong> Kawat Bulu<br>
+        <strong>Pengiriman:</strong> 2–3 hari
+      </div>
+      <a class="buy" href="https://id.shp.ee/4JF5bNZ" target="_blank" rel="noopener">
+        Beli di Shopee
+      </a>
+    </div>
+
+    <div class="card" data-category="single">
+      
+      <img src="https://down-id.img.susercontent.com/file/id-11134207-8224u-mirdjrisagw6ec.webp" alt="Gantungan kunci kawat bulu karakter">
+      <h3>Gantungan kunci kawat bulu karakter Panda lucu</h3>
+      <div class="price">Rp 7.999 - 12.999</div>
+      <div class="detail">
+        <strong>Bahan:</strong> Kawat Bulu<br>
+        <strong>Pengiriman:</strong> 2–3 hari
+      </div>
+      <a class="buy" href="https://id.shp.ee/4JF5bNZ" target="_blank" rel="noopener">
+        Beli di Shopee
+      </a>
+    </div>
+
+    <div class="card" data-category="single">
+     
+      <img src="https://down-id.img.susercontent.com/file/id-11134207-8224z-mirdjrisbvgmb6.webp" alt="Gantungan kunci kawat bulu karakter Kelinci Gemoy">
+      <h3>Ganci kawat bulu karakter Kelinci Gemoy</h3>
+      <div class="price">Rp 7.999 - 12.999</div>
+      <div class="detail">
+        <strong>Bahan:</strong> Kawat Bulu<br>
+        <strong>Pengiriman:</strong> 2–3 hari
+      </div>
+      <a class="buy" href="https://id.shp.ee/4JF5bNZ" target="_blank" rel="noopener">
+        Beli di Shopee
+      </a>
+    </div>
+
+    <div class="card" data-category="single">
+     
+      <img src="https://down-id.img.susercontent.com/file/id-11134207-8224x-mircua2obxtsb4.webp" alt="Kunci/ganci/keychain kawat bulu karakter lucu">
+      <h3>Keychain kawat bulu karakter kelinci couple</h3>
+      <div class="price">Rp 10.999 - 14.999</div>
+      <div class="detail">
+        <strong>Bahan:</strong> Kawat Bulu<br>
+        <strong>Pengiriman:</strong> 2–3 hari
+      </div>
+      <a class="buy" href="https://id.shp.ee/UctJq8d" target="_blank" rel="noopener">
+        Beli di Shopee
+      </a>
+    </div>
+
+     <div class="card" data-category="single">
+     
+      <img src="https://down-id.img.susercontent.com/file/id-11134207-8224p-mirdjrirz8cm9e.webp" alt="Kunci/ganci/keychain kawat bulu karakter lucu">
+      <h3>Keychain kawat bulu karakter mushroom </h3>
+      <div class="price">Rp 10.999 - 14.999</div>
+      <div class="detail">
+        <strong>Bahan:</strong> Kawat Bulu<br>
+        <strong>Pengiriman:</strong> 2–3 hari
+      </div>
+      <a class="buy" href="https://id.shp.ee/UctJq8d" target="_blank" rel="noopener">
+        Beli di Shopee
+      </a>
+    </div>
+
+ <div class="card" data-category="single">
+     
+      <img src="https://down-id.img.susercontent.com/file/id-11134207-8224p-mirdjris0mx2c8.webp" alt="Kunci/ganci/keychain kawat bulu karakter lucu">
+      <h3>Keychain kawat bulu karakter tungtung sahur  </h3>
+      <div class="price">Rp 10.999 - 14.999</div>
+      <div class="detail">
+        <strong>Bahan:</strong> Kawat Bulu<br>
+        <strong>Pengiriman:</strong> 2–3 hari
+      </div>
+      <a class="buy" href="https://id.shp.ee/UctJq8d" target="_blank" rel="noopener">
+        Beli di Shopee
+      </a>
+    </div>
+    
+ <div class="card" data-category="single">
+    
+      <img src="https://down-id.img.susercontent.com/file/id-11134207-82251-mircua2odce82d.webp" alt="Kunci/ganci/keychain kawat bulu karakter lucu">
+      <h3>Keychain kawat bulu karakter mochi gemoy </h3>
+      <div class="price">Rp 10.999 - 14.999</div>
+      <div class="detail">
+        <strong>Bahan:</strong> Kawat Bulu<br>
+        <strong>Pengiriman:</strong> 2–3 hari
+      </div>
+      <a class="buy" href="https://id.shp.ee/UctJq8d" target="_blank" rel="noopener">
+        Beli di Shopee
+      </a>
+    </div>
+
+
+
+
+
+
+
+
+ <div class="card" data-category="single">
+     
+      <img src="https://down-id.img.susercontent.com/file/id-11134207-8224q-mirdjris21hi56.webp" alt="Kunci/ganci/keychain kawat bulu karakter lucu">
+      <h3>Keychain kawat bulu karakter paw-paw kucing </h3>
+      <div class="price">Rp 10.999 - 14.999</div>
+      <div class="detail">
+        <strong>Bahan:</strong> Kawat Bulu<br>
+        <strong>Pengiriman:</strong> 2–3 hari
+      </div>
+      <a class="buy" href="https://id.shp.ee/UctJq8d" target="_blank" rel="noopener">
+        Beli di Shopee
+      </a>
+    </div>
+
+
+ <div class="card" data-category="single">
+     
+      <img src="https://down-id.img.susercontent.com/file/id-11134207-8224u-mirdjrmzvl6w27.webp" alt="Kunci/ganci/keychain kawat bulu karakter lucu">
+      <h3>Keychain kawat bulu karakter gemoy couple A</h3>
+      <div class="price">Rp 10.999 - 14.999</div>
+      <div class="detail">
+        <strong>Bahan:</strong> Kawat Bulu<br>
+        <strong>Pengiriman:</strong> 2–3 hari
+      </div>
+      <a class="buy" href="https://id.shp.ee/UctJq8d" target="_blank" rel="noopener">
+        Beli di Shopee
+      </a>
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <div class="card" data-category="single">
+     
+      <img src="https://down-id.img.susercontent.com/file/id-11134207-81ztm-mdyqv7dbzyf62c.webp" alt="Gantungan Kunci Kawat Bulu Ceri/Cherry">
+      <h3>Gantungan Kunci Kawat Bulu Ceri/Cherry</h3>
+      <div class="price">Rp 3.999</div>
+      <div class="detail">
+        <strong>Bahan:</strong> Kawat Bulu<br>
+        <strong>Pengiriman:</strong> 2–3 hari
+      </div>
+      <a class="buy" href="https://id.shp.ee/E2ApdxW" target="_blank" rel="noopener">
+        Beli di Shopee
+      </a>    
+    </div>
+
+  </section>
+
+
+
+  <script>
+    // Search Function
+    function searchProducts() {
+      const input = document.getElementById('searchInput');
+      const filter = input.value.toLowerCase();
+      const cards = document.getElementsByClassName('card');
+
+      for (let i = 0; i < cards.length; i++) {
+        const title = cards[i].getElementsByTagName('h3')[0];
+        const txtValue = title.textContent || title.innerText;
+        
+        if (txtValue.toLowerCase().indexOf(filter) > -1) {
+          cards[i].style.display = '';
+        } else {
+          cards[i].style.display = 'none';
+        }
+      }
+    }
+
+    // Filter Function
+    let currentFilter = 'all';
+
+    function filterProducts(category, buttonElement) {
+      currentFilter = category;
+      const cards = document.getElementsByClassName('card');
+      const buttons = document.getElementsByClassName('filter-btn');
+
+      // Update active button
+      for (let i = 0; i < buttons.length; i++) {
+        buttons[i].classList.remove('active');
+      }
+      if (buttonElement) {
+        buttonElement.classList.add('active');
+      }
+
+      // Filter cards
+      for (let i = 0; i < cards.length; i++) {
+        if (category === 'all') {
+          cards[i].style.display = '';
+        } else {
+          const cardCategory = cards[i].getAttribute('data-category');
+          if (cardCategory === category) {
+            cards[i].style.display = '';
+          } else {
+            cards[i].style.display = 'none';
+          }
+        }
+      }
+    }
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+  </script>
+
+</body>
+
+
+    <div class="card" data-category="40pcs">
+      
+      <img src="https://down-id.img.susercontent.com/file/id-11134207-8224w-mgbhvr06ce16f9.webp" alt="Souvenir Ganci Kawat Bulu Karakter 40 pcs">
+      <h3>Souvenir Ganci Kawat Bulu Karakter 40 pcs</h3>
+      <div class="price">Rp 219.999</div>
+      <div class="detail">
+        <strong>Bahan:</strong> Kawat Bulu<br>
+        <strong>Pengiriman:</strong> 2–3 hari
+      </div>
+      <a class="buy" href="https://id.shp.ee/N8aYPG4" target="_blank" rel="noopener">
+        Beli di Shopee
+      </a>
+    </div>
+
+    <div class="card" data-category="40pcs">
+     
+      <img src="https://down-id.img.susercontent.com/file/id-11134207-8224r-mgbhvr06dslm15.webp" alt="Souvenir Ganci Kawat Bulu Karakter Kelinci 40 pcs">
+      <h3>Souvenir Ganci Kawat Bulu Karakter Kelinci 40 pcs</h3>
+      <div class="price">Rp 219.999</div>
+      <div class="detail">
+        <strong>Bahan:</strong> Kawat Bulu<br>
+        <strong>Pengiriman:</strong> 2–3 hari
+      </div>
+      <a class="buy" href="https://id.shp.ee/N8aYPG4" target="_blank" rel="noopener">
+        Beli di Shopee
+      </a>
+    </div>
+
+    <div class="card" data-category="40pcs">
+     
+      <img src="https://down-id.img.susercontent.com/file/id-11134207-82252-mgbhvr06f762d5.webp" alt="Souvenir Ganci Kawat Bulu Karakter Anak Ayam 40 pcs">
+      <h3>Souvenir Ganci Kawat Bulu Karakter Anak Ayam 40 pcs</h3>
+      <div class="price">Rp 219.999</div>
+      <div class="detail">
+        <strong>Bahan:</strong> Kawat Bulu<br>
+        <strong>Pengiriman:</strong> 2–3 hari
+      </div>
+      <a class="buy" href="https://id.shp.ee/N8aYPG4" target="_blank" rel="noopener">
+        Beli di Shopee
+      </a>
+    </div>
+
+    <div class="card" data-category="40pcs">
+     
+      <img src="https://down-id.img.susercontent.com/file/id-11134207-8224p-mgbhvr06glqi6f.webp" alt="Souvenir Ganci Kawat Bulu Mini Octopus Pink 40 pcs">
+      <h3>Souvenir Ganci Kawat Bulu Mini Octopus Pink 40 pcs</h3>
+      <div class="price">Rp 219.999</div>
+      <div class="detail">
+        <strong>Bahan:</strong> Kawat Bulu<br>
+        <strong>Pengiriman:</strong> 2–3 hari
+      </div>
+      <a class="buy" href="https://id.shp.ee/N8aYPG4" target="_blank" rel="noopener">
+        Beli di Shopee
+      </a>
+    </div>
+
+    <div class="card" data-category="40pcs">
+     
+      <img src="https://down-id.img.susercontent.com/file/id-11134207-8224s-mgbhvr06i0ay11.webp" alt="Souvenir Ganci Kawat Bulu Mini Lumba-Lumba 40 pcs">
+      <h3>Souvenir Ganci Kawat Bulu Mini Lumba-Lumba 40 pcs</h3>
+      <div class="price">Rp 219.999</div>
+      <div class="detail">
+        <strong>Bahan:</strong> Kawat Bulu<br>
+        <strong>Pengiriman:</strong> 2–3 hari
+      </div>
+      <a class="buy" href="https://id.shp.ee/N8aYPG4" target="_blank" rel="noopener">
+        Beli di Shopee
+      </a>
+    </div>
+
+    <div class="card" data-category="40pcs">
+     
+      <img src="https://down-id.img.susercontent.com/file/id-11134207-8224w-mgbhvr06jevee6.webp" alt="Souvenir Ganci Kawat Bulu Mini Octopus Warna-Warni 40 pcs">
+      <h3>Souvenir Ganci Kawat Bulu Mini Octopus Warna-Warni 40 pcs</h3>
+      <div class="price">Rp 219.999</div>
+      <div class="detail">
+        <strong>Bahan:</strong> Kawat Bulu<br>
+        <strong>Pengiriman:</strong> 2–3 hari
+      </div>
+      <a class="buy" href="https://id.shp.ee/N8aYPG4" target="_blank" rel="noopener">
+        Beli di Shopee
+      </a>
+    </div>
+
+    <div class="card" data-category="40pcs">
+     
+      <img src="https://down-id.img.susercontent.com/file/id-11134207-8224x-mgbhvr06m80a55.webp" alt="Souvenir Ganci Kawat Bulu Mini Rubah 40 pcs">
+      <h3>Souvenir Ganci Kawat Bulu Mini Rubah 40 pcs</h3>
+      <div class="price">Rp 219.999</div>
+      <div class="detail">
+        <strong>Bahan:</strong> Kawat Bulu<br>
+        <strong>Pengiriman:</strong> 2–3 hari
+      </div>
+      <a class="buy" href="https://id.shp.ee/N8aYPG4" target="_blank" rel="noopener">
+        Beli di Shopee
+      </a>
+    </div>
+
+    <div class="card" data-category="50pcs">
+     
+      <img src="https://down-id.img.susercontent.com/file/id-11134207-8224r-miee8tbqqe4jb7.webp" alt="Souvenir Ganci Kawat Bulu Karakter 50 pcs">
+      <h3>Souvenir Ganci Kawat Bulu Karakter 50 pcs</h3>
+      <div class="price">Rp 310.000</div>
+      <div class="detail">
+        <strong>Bahan:</strong> Kawat Bulu<br>
+        <strong>Pengiriman:</strong> 2–3 hari
+      </div>
+      <a class="buy" href="https://id.shp.ee/8xqbUTb" target="_blank" rel="noopener">
+        Beli di Shopee
+      </a>
+    </div>
+
+    <div class="card" data-category="50pcs">
+     
+      <img src="https://down-id.img.susercontent.com/file/id-11134207-8224v-miee8tc8ydc47c.webp" alt="Souvenir Ganci Kawat Bulu Karakter Beruang 50 pcs">
+      <h3>Souvenir Ganci Kawat Bulu Karakter Beruang 50 pcs</h3>
+      <div class="price">Rp 310.000</div>
+      <div class="detail">
+        <strong>Bahan:</strong> Kawat Bulu<br>
+        <strong>Pengiriman:</strong> 2–3 hari
+      </div>
+      <a class="buy" href="https://id.shp.ee/8xqbUTb" target="_blank" rel="noopener">
+        Beli di Shopee
+      </a>
+    </div>
+
+    <div class="card" data-category="50pcs">
+    
+      <img src="https://down-id.img.susercontent.com/file/id-11134207-82250-miee8tc1f9qg32.webp" alt="Souvenir Ganci Kawat Bulu Karakter Mini Beruang 50 pcs">
+      <h3>Souvenir Ganci Kawat Bulu Karakter Mini Beruang 50 pcs</h3>
+      <div class="price">Rp 310.000</div>
+      <div class="detail">
+        <strong>Bahan:</strong> Kawat Bulu<br>
+        <strong>Pengiriman:</strong> 2–3 hari
+      </div>
+      <a class="buy" href="https://id.shp.ee/8xqbUTb" target="_blank" rel="noopener">
+        Beli di Shopee
+      </a>
+    </div>
+
+    <div class="card" data-category="50pcs">
+     
+      <img src="https://down-id.img.susercontent.com/file/id-11134207-82251-miee8tci4gshb3.webp" alt="Souvenir Ganci Kawat Bulu Karakter Mini Kucing Hitam 50 pcs">
+      <h3>Souvenir Ganci Kawat Bulu Karakter Mini Kucing Hitam 50 pcs</h3>
+      <div class="price">Rp 310.000</div>
+      <div class="detail">
+        <strong>Bahan:</strong> Kawat Bulu<br>
+        <strong>Pengiriman:</strong> 2–3 hari
+      </div>
+      <a class="buy" href="https://id.shp.ee/8xqbUTb" target="_blank" rel="noopener">
+        Beli di Shopee
+      </a>
+    </div>
+
+    <div class="card" data-category="50pcs">
+   
+      <img src="https://down-id.img.susercontent.com/file/id-11134207-8224v-miee8tbqozk300.webp" alt="Souvenir Ganci Kawat Bulu Karakter Kelinci 50 pcs">
+      <h3>Souvenir Ganci Kawat Bulu Karakter Kelinci 50 pcs</h3>
+      <div class="price">Rp 310.000</div>
+      <div class="detail">
+        <strong>Bahan:</strong> Kawat Bulu<br>
+        <strong>Pengiriman:</strong> 2–3 hari
+      </div>
+      <a class="buy" href="https://id.shp.ee/8xqbUTb" target="_blank" rel="noopener">
+        Beli di Shopee
+      </a>
+    </div>
+
+    <div class="card" data-category="50pcs">
+   
+      <img src="https://down-id.img.susercontent.com/file/id-11134207-8224v-miee8tbqrsoze9.webp" alt="Souvenir Ganci Kawat Bulu Karakter Panda 50 pcs">
+      <h3>Souvenir Ganci Kawat Bulu Karakter Panda 50 pcs</h3>
+      <div class="price">Rp 310.000</div>
+      <div class="detail">
+        <strong>Bahan:</strong> Kawat Bulu<br>
+        <strong>Pengiriman:</strong> 2–3 hari
+      </div>
+      <a class="buy" href="https://id.shp.ee/8xqbUTb" target="_blank" rel="noopener">
+        Beli di Shopee
+      </a>
+    </div>
+
+    
+  <!-- Navigation -->
+  <div class="next">
+    <a href="closing.html">Selesai Belanja →</a>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 Zhiicraft. Semua Hak Dilindungi.</p>
+    <p>Ganci Handmade Berkualitas untuk Setiap Momen Spesial ✨</p>
+  </footer>

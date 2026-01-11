@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zhiicraft | Ganci Handmade</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #f5f1e8 0%, #e8dcc4 50%, #d4c4a8 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Background Pattern */
+    body::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: 
+        radial-gradient(circle at 20% 80%, rgba(166, 124, 82, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(139, 92, 27, 0.1) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    /* Navbar */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 20px 50px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+      z-index: 1000;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: #8b5c1b;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #5a4a3a;
+      font-weight: 600;
+      transition: color 0.3s;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #8b5c1b;
+      transition: width 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #8b5c1b;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    /* Main Container */
+    .container {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 100px 20px 50px;
+      position: relative;
+      z-index: 1;
+    }
+
+    h1 {
+      font-size: 56px;
+      font-weight: 700;
+      letter-spacing: 4px;
+      margin-bottom: 10px;
+      color: #3a2a1a;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+      animation: fadeInDown 0.8s ease;
+    }
+
+    .subtitle {
+      font-size: 18px;
+      margin-bottom: 50px;
+      color: #6a5a4a;
+      font-weight: 500;
+      letter-spacing: 1px;
+      animation: fadeInUp 0.8s ease 0.2s backwards;
+    }
+
+    /* Card */
+    .card {
+      width: 300px;
+      height: 400px;
+      perspective: 1000px;
+      margin: auto;
+      animation: fadeInUp 0.8s ease 0.4s backwards;
+    }
+
+    .card-inner {
+      width: 100%;
+      height: 100%;
+      transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      transform-style: preserve-3d;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .card:hover .card-inner {
+      transform: rotateY(180deg) scale(1.05);
+    }
+
+    .card-front,
+    .card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 24px;
+      backface-visibility: hidden;
+      box-shadow: 0 15px 50px rgba(139, 92, 27, 0.3);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 30px;
+      transition: box-shadow 0.3s;
+    }
+
+    .card:hover .card-front,
+    .card:hover .card-back {
+      box-shadow: 0 20px 60px rgba(139, 92, 27, 0.4);
+    }
+
+    .card-front {
+      background: linear-gradient(135deg, #ffffff 0%, #f8f6f3 100%);
+      border: 2px solid rgba(166, 124, 82, 0.2);
+    }
+
+    .card-front img {
+      width: 180px;
+      height: 180px;
+      object-fit: cover;
+      margin-bottom: 20px;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .card-front h3 {
+      font-size: 20px;
+      font-weight: 700;
+      color: #3a2a1a;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      background: linear-gradient(135deg, #A67C52 0%, #8b5c1b 100%);
+      color: white;
+      padding: 8px 18px;
+      border-radius: 25px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-top: 10px;
+      box-shadow: 0 4px 15px rgba(166, 124, 82, 0.3);
+      letter-spacing: 0.5px;
+    }
+
+    .card-back {
+      background: linear-gradient(135deg, #8b5c1b 0%, #6d4915 100%);
+      color: white;
+      transform: rotateY(180deg);
+    }
+
+    .card-back h3 {
+      font-size: 24px;
+      margin-bottom: 15px;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+
+    .card-back p {
+      font-size: 15px;
+      line-height: 1.6;
+      color: #f5e6d3;
+      margin-bottom: 25px;
+      text-align: center;
+    }
+
+    .btn {
+      padding: 12px 30px;
+      border-radius: 30px;
+      background: rgba(255, 255, 255, 0.2);
+      border: 2px solid white;
+      color: white;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s;
+      letter-spacing: 1px;
+      display: inline-block;
+    }
+
+    .btn:hover {
+      background: white;
+      color: #8b5c1b;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 20px rgba(255, 255, 255, 0.3);
+    }
+
+    /* Animations */
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      nav {
+        padding: 15px 20px;
+      }
+
+      .logo {
+        font-size: 20px;
+      }
+
+      .nav-links {
+        gap: 15px;
+        font-size: 14px;
+      }
+
+      h1 {
+        font-size: 42px;
+        letter-spacing: 2px;
+      }
+
+      .subtitle {
+        font-size: 16px;
+      }
+
+      .card {
+        width: 280px;
+        height: 380px;
+      }
+
+      .card-front img {
+        width: 160px;
+        height: 160px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      h1 {
+        font-size: 36px;
+      }
+
+      .card {
+        width: 260px;
+        height: 360px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <div class="logo">ZHIICRAFT</div>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="katalog.html">Katalog</a></li>
+      <li><a href="kontak.html">Kontak</a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <h1>ZHIICRAFT</h1>
+    <p class="subtitle">Handmade Ganci Estetik</p>
+
+    <div class="card">
+      <div class="card-inner">
+
+        <!-- DEPAN -->
+        <div class="card-front">
+          <img src="https://down-cvs-id.img.susercontent.com/id-11134233-81ztm-mdzfgjyi3uo3e1_tn.webp" alt="Ganci Handmade">
+          <h3>Ganci Handmade</h3>
+          <div class="badge">Limited Edition</div>
+        </div>
+
+        <!-- BELAKANG -->
+        <div class="card-back">
+          <h3>Zhiicraft</h3>
+          <p>
+            Ganci handmade dengan desain lucu dan estetik.  
+            Cocok untuk tas, kunci motor, atau hadiah.
+          </p>
+          <a href="katalog.html" class="btn">Lihat Koleksi</a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
